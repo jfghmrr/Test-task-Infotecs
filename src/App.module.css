@@ -1,0 +1,128 @@
+.root {
+  min-height: 100vh;
+  background: #fafafa;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.header {
+  background: #fff;
+  border-bottom: 1px solid #e8e8e8;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.headerInner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 52px;
+}
+
+.logo {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #888;
+  font-weight: 400;
+}
+
+/* ── Main ────────────────────────────────────────────────────────────────── */
+.main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+
+/* ── Controls ────────────────────────────────────────────────────────────── */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.pageSizeGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.label {
+  font-size: 12px;
+  color: #888;
+  font-weight: 500;
+}
+
+.pageSizeBtn {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  color: #555;
+  padding: 4px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  border-radius: 6px;
+  transition: all 0.12s;
+  font-weight: 500;
+}
+
+.pageSizeBtn:not(:disabled):hover {
+  border-color: #bbb;
+  color: #111;
+  opacity: 1;
+}
+
+.pageSizeBtnActive {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+  font-weight: 600;
+}
+
+.pageSizeBtnActive:not(:disabled):hover {
+  background: #333;
+  border-color: #333;
+  color: #fff;
+  opacity: 1;
+}
+
+/* ── Error ───────────────────────────────────────────────────────────────── */
+.errorBanner {
+  background: #fff5f5;
+  border: 1px solid #fcc;
+  color: #c00;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.retryBtn {
+  background: #c00;
+  color: #fff;
+  border: none;
+  padding: 4px 12px;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: inherit;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background 0.12s;
+}
+
+.retryBtn:not(:disabled):hover {
+  background: #a00;
+  opacity: 1;
+}

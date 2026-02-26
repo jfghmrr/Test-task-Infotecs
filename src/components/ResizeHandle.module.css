@@ -1,0 +1,15 @@
+.handle {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: col-resize;
+  z-index: 1;
+  transition: background 0.12s;
+}
+
+.handle:hover,
+.handle:active {
+  background: rgba(0, 0, 0, 0.15);
+}

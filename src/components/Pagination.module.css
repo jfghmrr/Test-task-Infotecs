@@ -1,0 +1,47 @@
+.root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  color: #555;
+  padding: 5px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  border-radius: 6px;
+  min-width: 36px;
+  font-weight: 500;
+  transition: all 0.12s;
+}
+
+.btn:not(:disabled):hover {
+  border-color: #bbb;
+  color: #111;
+  opacity: 1;
+}
+
+.btn.active {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn.active:not(:disabled):hover {
+  background: #333;
+  border-color: #333;
+  opacity: 1;
+}
+
+.ellipsis {
+  color: #aaa;
+  padding: 0 4px;
+  font-size: 13px;
+}

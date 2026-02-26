@@ -1,0 +1,43 @@
+.cell {
+  background: #fafafa;
+  padding: 5px 8px;
+  border-bottom: 1px solid #ebebeb;
+  border-right: 1px solid #ebebeb;
+  font-weight: 400;
+}
+
+.cell:last-child {
+  border-right: none;
+}
+
+.input,
+.select {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  color: #333;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-family: inherit;
+  border-radius: 6px;
+  outline: none;
+  transition:
+    border-color 0.12s,
+    box-shadow 0.12s;
+}
+
+.input:focus,
+.select:focus {
+  border-color: #999;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.06);
+}
+
+.select {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23aaa' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  padding-right: 24px;
+}
