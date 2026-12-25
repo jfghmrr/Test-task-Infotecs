@@ -1,60 +1,44 @@
-# User Table
+# Таблица пользователей · тестовое задание Infotecs
 
-![React](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-5-646cff?logo=vite&logoColor=white)
-![ESLint](https://img.shields.io/badge/ESLint-9-4B32C3?logo=eslint&logoColor=white)
-![Prettier](https://img.shields.io/badge/Prettier-3-F7B93E?logo=prettier&logoColor=black)
+[Открыть демо](https://jfghmrr.github.io/Test-task-Infotecs/) · [Логика таблицы](src/App.jsx) · [Загрузка данных](src/hooks/useUsers.js) · [Компоненты](src/components/)
 
-Таблица пользователей с сортировкой, фильтрацией и пагинацией. Данные берутся из [dummyjson.com](https://dummyjson.com).
+Интерфейс для поиска пользователя сразу по нескольким полям. Можно отобрать людей из одного города, отсортировать их по возрасту и открыть подробную карточку, сохранив текущие фильтры.
+
+**React 18 · JavaScript · CSS Modules · Vite 5 · ESLint · GitHub Actions**
+
+## Попробовать в демо
+
+1. Введите часть имени и город. Таблица покажет строки, которые удовлетворяют обоим условиям.
+2. Нажмите на заголовок «Возраст» три раза, чтобы увидеть сортировку по возрастанию, по убыванию и исходный порядок.
+3. Выберите по 10, 20 или 30 записей на странице. Потяните за границу столбца, чтобы изменить ширину.
+4. Нажмите на строку. В карточке доступны фотография, адрес, контакты, рост и вес. Закройте её клавишей `Esc`, кнопкой или нажатием на фон.
+
+## Как устроена таблица
+
+| Участок | Что делает |
+| --- | --- |
+| [useUsers](src/hooks/useUsers.js) | Запрашивает нужные поля из [DummyJSON](https://dummyjson.com). Получает первые 100 записей и общее количество, затем параллельно запрашивает остальные страницы. |
+| [useDebounce](src/hooks/useDebounce.js) | Обновляет фильтры через 300 мс после последнего изменения. |
+| [App](src/App.jsx) | Фильтрует весь набор, сортирует результат и только после этого выбирает текущую страницу. Новый фильтр или порядок возвращает к первой странице. |
+| [Описание столбцов](src/constants.js) | Задаёт доступность сортировки и поиска по каждому полю, исходную ширину и подписи. |
+| [UserTable](src/components/UserTable.jsx) и [Modal](src/components/Modal.jsx) | Отображают данные, состояние загрузки и подробности выбранной записи. |
+
+Отбор и сортировка работают в памяти браузера без повторного запроса на каждый ввод. Это удобно для небольшого демонстрационного набора. Для большого справочника поиск, сортировку и пагинацию стоит перенести на сервер.
 
 ## Запуск
 
-```bash
-npm install
+Для локальной разработки подойдут Node.js 20 и npm. Чтобы загрузить записи, нужен доступ к DummyJSON.
+
+```sh
+npm ci
 npm run dev
 ```
 
-Откроется на `http://localhost:5173`.
+При свободном порте 5173 откройте [локальную таблицу](http://localhost:5173/Test-task-Infotecs/). Базовый путь задан в [vite.config.js](vite.config.js).
 
-## Сборка
+## Проверка и публикация
 
-```bash
-npm run build
-npm run preview
-```
-
-## Линтинг
-
-```bash
-npm run lint
-npm run lint:fix
-npm run format
-```
-
-## Деплой
-
-Деплой на GitHub Pages настроен автоматически через GitHub Actions. Каждый push в ветку `main` запускает сборку и публикацию на `https://jfghmrr.github.io/Test-task-Infotecs/`.
-
-Для первичной настройки включи GitHub Pages в настройках репо: `Settings → Pages → Source: Deploy from a branch → gh-pages`.
-
-## Структура
-
-```
-src/
-├── components/
-│   ├── FilterRow.jsx
-│   ├── LoadingSkeleton.jsx
-│   ├── Modal.jsx
-│   ├── Pagination.jsx
-│   ├── ResizeHandle.jsx
-│   ├── SortIcon.jsx
-│   └── UserTable.jsx
-├── hooks/
-│   ├── useDebounce.js
-│   └── useUsers.js
-├── utils/
-│   └── getValue.js
-├── constants.js
-├── App.jsx
-└── main.jsx
-```
+- `npm run lint` проверяет исходники. `npm run lint:fix` и `npm run format` изменяют файлы.
+- `npm run build` собирает приложение в `dist/`. `npm run preview` запускает локальный просмотр сборки.
+- Чтобы проверить отсутствие результатов, введите в поиск заведомо отсутствующую фамилию. Для проверки сетевой ошибки откройте страницу в режиме Offline, верните сеть и нажмите «Повторить».
+- [GitHub Actions](.github/workflows/deploy.yml) запускает сборку при каждом push в `main` и публикует `dist/` в ветку `gh-pages`. Для такого сценария источником GitHub Pages служит эта ветка.
